@@ -1,0 +1,17 @@
+[x] Fila genérica
+[x] Mapa genérico
+[ ] Trocas de contexto
+[ ] P1: Tarefas cooperativas
+[ ] P2: Despachante de tarefas
+[ ] P3: Escalonador por prioridades
+[ ] P4: Preempção por tempo
+[ ] P5: Relógio e contabilização
+[ ] P6: Tarefas que esperam
+[ ] P7: Tarefas que dormem
+[ ] P8: Spinlocks e semáforos
+[ ] P9: Sistema produtor-consumidor
+[ ] P10: Filas de mensagens
+[ ] P11: Alocador de memória
+[ ] P12: Acesso ao disco
+[ ] P13: Escalonador de disco
+[ ] P14: Cache de blocos

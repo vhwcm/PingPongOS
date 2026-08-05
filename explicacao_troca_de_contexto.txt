@@ -1,0 +1,9 @@
+Estude o conteúdo dos arquivos em context.tgz:
+contexts.c : programa de teste
+ctx.h : definições
+ctx.s : implementação (assembly)
+Compile e execute o programa (make) e explique seu funcionamento.
+Explique o objetivo da estrutura ctx_t definida em ctx.h.
+Explique o objetivo e os parâmetros das funções definidas em ctx.h.
+Explique cada linha do código de teste que chame uma dessas funções.
+Para visualizar melhor as trocas de contexto, desenhe o diagrama de tempo dessa execução.

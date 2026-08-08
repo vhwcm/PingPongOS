@@ -3,7 +3,49 @@ contexts.c : programa de teste
 ctx.h : definições
 ctx.s : implementação (assembly)
 Compile e execute o programa (make) e explique seu funcionamento.
+
+
+
 Explique o objetivo da estrutura ctx_t definida em ctx.h.
+
 Explique o objetivo e os parâmetros das funções definidas em ctx.h.
+
 Explique cada linha do código de teste que chame uma dessas funções.
+
+
 Para visualizar melhor as trocas de contexto, desenhe o diagrama de tempo dessa execução.
+
+## contexts.c:
+-> Vai só testar mesmo. vai ter duas funções ping e pong que vai fazer o swap entre elas.
+
+
+Essa parte do contexto parece ser o dispacher do so, lembro de ter lido isso no livro.
+
+## ctx.h:
+-> Temos a struct de contexto ctx_t com:
+- ponteiro de instrução
+- Endereço e tamanho da pilha
+- dois ponteiros para stack - aqueles que vimos em software básico
+- Registradores
+
+
+Temos apenas duas funções: create e switch para troca de contextos.
+
+## ctx.s:
+Implementacao de fato;
+Armazena todos os registradores;
+
+### ctx_switch:
+1.Rebece dois contextos como parametros os quais será feito a troca
+2.Faz checkagem ali de erros do primeiro contexto; Se o primeiro contexto for null, então não salva os dados, simplesmente seta o estado do ctx 2;
+3.vai guardar os registradores atuais na struct;
+4. Guarda ponteiros de instrução e da stack;
+5. Checka se segundo contexto == null
+6. Loada os registradores da struct na cpu; loada ponteiro de instrução e de stack;
+
+### ctx_create:
+1.recebe de argumentos ponteiro para o contexto, entry? ponteiro para stack, arg? tamanho da stack?
+2. checkagem de erros;
+3. salva o estado atual dos registradores na struct de contexto
+4.  salva na struct tamanho da stack e ponteiro para ela
+5. ajusta ponteiros da stack e salva na struct de contexto

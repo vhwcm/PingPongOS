@@ -16,3 +16,6 @@ void dispatcher()
 {
 }
 
+int task_switch(struct task_t *task) {
+    
+}

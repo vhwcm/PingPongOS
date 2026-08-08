@@ -9,6 +9,8 @@
 #ifndef __PPOS_TCB__
 #define __PPOS_TCB__
 
+
+
 // Task Control Block (TCB), infos sobre uma tarefa
 struct task_t
 {
@@ -16,7 +18,11 @@ struct task_t
     char *name;     // nome da tarefa
     ctx_t context;  // contexto da tarefa
     int status;     // pronta, executando, ...
-    ...             // demais informações, a completar
+    void (*entry)(void *); // função que vai ser executada pela tarefa
+    void *arg; // parametro que será recebido pela função entry ao executar a tarefa
+  //  ...             // demais informações, a completar
 };
+
+struct task_t *task_atual;
 
 #endif

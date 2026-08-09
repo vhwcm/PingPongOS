@@ -1,11 +1,14 @@
 #include "tcb.h"
 #include "task.h"
 #include "memory.h"
+#include "../context/ctx.h"
 // PingPongOS - PingPong Operating System
 
 // Este arquivo PODE/DEVE ser alterado.
 
 // Gerência básica de tarefas.
+
+unsigned int id_da_vez = 0;
 
 void task_init()
 {
@@ -25,10 +28,15 @@ struct task_t *task_create(char *name,
     if (task == NULL) {
         return NULL;
     }
+    struct ctx_t* ctx = mem_alloc(sizeof(struct ctx_t));
+    task->context = ctx_create(ctx, entry, arg, stask, size);
     task->name = name;
     task->entry = entry;
     task->arg = arg;
+    task->id = id_da_vez++;
     task->status = DORMINDO;
+
+    ultima_task_criada = task;
 
     return task;
 }
@@ -72,7 +80,9 @@ char *task_name(struct task_t *task) {
 
 // a tarefa atual libera a CPU e volta para a fila de prontas; a execução
 // retorna ao núcleo/dispatcher.
-void task_yield();
+void task_yield() {
+
+}
 
 // suspende a tarefa atual até que a tarefa task termine; a execução retorna
 // ao núcleo/dispatcher. Se a tarefa task já terminou, retorna sem suspender.

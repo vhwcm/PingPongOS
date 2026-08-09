@@ -16,13 +16,12 @@ struct task_t
 {
     int id;         // identificador da tarefa
     char *name;     // nome da tarefa
-    ctx_t context;  // contexto da tarefa
+    ctx_t *context;  // contexto da tarefa
     int status;     // pronta, executando, ...
-    void (*entry)(void *); // função que vai ser executada pela tarefa
-    void *arg; // parametro que será recebido pela função entry ao executar a tarefa
   //  ...             // demais informações, a completar
 };
 
 struct task_t *task_atual;
+struct task_t *ultima_task_criada;
 
 #endif

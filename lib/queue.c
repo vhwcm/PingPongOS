@@ -5,7 +5,6 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <stdio.h>
-// Este arquivo PODE/DEVE ser alterado.
 
 // Implementação do TAD fila genérica
 
@@ -14,17 +13,17 @@ struct node {
   void *data;
 };
 
-
 struct queue_t {
   struct node* head;
-  struct node* it;
   struct node* tail;
+  struct node* it;
   unsigned int size;
 };
 
-struct node* node_create(void* item) {
+// cria um nó com o item indicado; retorna NULL em caso de erro
+static struct node* node_create(void* item) {
   struct node* node = malloc(sizeof(struct node));
-  if (node == NULL || item == NULL) {
+  if (node == NULL) {
     return NULL;
   }
   node->data = item;
@@ -38,17 +37,16 @@ struct queue_t *queue_create() {
     return NULL;
   }
   q->head = NULL;
-  q->it = NULL;
   q->tail = NULL;
+  q->it = NULL;
   q->size = 0;
 
   return q;
 }
 
-
 int queue_destroy(struct queue_t *queue) {
   if (queue == NULL) {
-    return NOERROR;
+    return ERROR;
   }
 
   struct node *p = queue->head;
@@ -60,21 +58,26 @@ int queue_destroy(struct queue_t *queue) {
 
   free(queue);
   return NOERROR;
-};
-
+}
 
 int queue_add(struct queue_t *queue, void *item) {
   if (queue == NULL || item == NULL) {
     return ERROR;
   }
+
   struct node *p = node_create(item);
+  if (p == NULL) {
+    return ERROR;
+  }
+
   if (queue->head == NULL) {
+    // primeiro item: ajusta o iterador para ele
     queue->head = p;
+    queue->it = p;
   } else {
     queue->tail->next_node = p;
   }
   queue->tail = p;
-  queue->it = p;
   queue->size++;
 
   return NOERROR;
@@ -86,39 +89,33 @@ int queue_del(struct queue_t *queue, void *item) {
   }
 
   struct node *p = queue->head;
-  // edge case, item ta na head
-  // fora do loop porque é mais eficiente
-  if (p->data == item) {
-    queue->head = p->next_node;
-    if (queue->it == p) {
-        queue->it = p->next_node;
-    }
-
-    // se é head e tail, então fila fica vazia;
-    if (p == queue->tail) {
-      queue->tail = NULL;
-    }
-    free(p);
-    queue->size--;
-    return NOERROR;
-  }
-
+  struct node *prev = NULL;
 
   while (p != NULL) {
-    struct node *old_node =  p;
-    p = p->next_node;
     if (p->data == item) {
-      old_node->next_node = p->next_node;
+      // desliga o nó da fila
+      if (prev == NULL) {
+        queue->head = p->next_node;
+      } else {
+        prev->next_node = p->next_node;
+      }
+
+      // ajusta a cauda se removemos o último
+      if (p == queue->tail) {
+        queue->tail = prev;
+      }
+
+      // se o iterador aponta para o item removido, avança para o próximo
       if (queue->it == p) {
         queue->it = p->next_node;
       }
-      if (p == queue->tail) {
-        queue->tail = old_node;
-      }
+
       free(p);
       queue->size--;
       return NOERROR;
     }
+    prev = p;
+    p = p->next_node;
   }
 
   return ERROR;
@@ -126,18 +123,18 @@ int queue_del(struct queue_t *queue, void *item) {
 
 bool queue_has(struct queue_t *queue, void *item) {
   if (queue == NULL || item == NULL) {
-    return FALSE;
+    return false;
   }
 
   struct node *p = queue->head;
   while (p != NULL) {
     if (p->data == item) {
-      return TRUE;
+      return true;
     }
     p = p->next_node;
   }
 
-  return FALSE;
+  return false;
 }
 
 int queue_size(struct queue_t *queue) {
@@ -147,39 +144,30 @@ int queue_size(struct queue_t *queue) {
   return queue->size;
 }
 
-
 void *queue_head(struct queue_t *queue) {
-  if (queue == NULL || queue->size == 0) {
+  if (queue == NULL) {
     return NULL;
   }
-
   queue->it = queue->head;
-  return queue->it->data;
+  return queue_item(queue);
 }
 
-void *queue_next(struct queue_t *queue)
-{
-  if (queue == NULL || queue->it == NULL)
+void *queue_next(struct queue_t *queue) {
+  if (queue == NULL || queue->it == NULL) {
     return NULL;
-
+  }
   queue->it = queue->it->next_node;
-
-  if (queue->it == NULL)
-    return NULL;
-
-  return queue->it->data;
+  return queue_item(queue);
 }
 
 void *queue_item(struct queue_t *queue) {
-  if (queue == NULL || queue->size == 0) {
+  if (queue == NULL || queue->it == NULL) {
     return NULL;
   }
-
   return queue->it->data;
 }
 
-void queue_print(char *name, struct queue_t *queue, void(func)(void *))
-{
+void queue_print(char *name, struct queue_t *queue, void(func)(void *)) {
   printf("%s: ", name);
 
   if (queue == NULL) {
@@ -187,38 +175,18 @@ void queue_print(char *name, struct queue_t *queue, void(func)(void *))
     return;
   }
 
-  printf("[ ");
+  printf("[");
 
   struct node *p = queue->head;
   while (p != NULL) {
-    if (func != NULL)
+    printf(" ");
+    if (func != NULL) {
       func(p->data);
-    else
+    } else {
       printf("undef");
-
-    if (p->next_node != NULL)
-      printf(" ");
-
+    }
     p = p->next_node;
   }
 
   printf(" ] (%u items)\n", queue->size);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

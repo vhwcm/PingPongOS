@@ -76,7 +76,7 @@ ctx_switch:
     #  | ret addr (8 bytes)  | <- stack pointer now (%rsp)
     #  +---------------------+
 
-    # save the return address in ctx1->rip  
+    # save the return address in ctx1->rip
     mov (%rsp), %rcx          # %rcx = *(%rsp)
     mov %rcx, OFF_RIP(%rdi)   # *(%rdi + OFF_RIP) = %rcx
 

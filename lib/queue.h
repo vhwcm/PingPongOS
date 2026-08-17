@@ -33,7 +33,6 @@ aponta para o começo da fila.
 // que deve ser redefinido completamente em queue.c
 struct queue_t;
 
-
 // Cria uma fila inicialmente vazia.
 // Retorno: ponteiro p/ a nova fila
 //          NULL se houver erro

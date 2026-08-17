@@ -19,11 +19,6 @@ IDs livres no final do mapa.
 #define ERROR -1
 #define NOERROR 0
 
-// ponteiro nulo
-#ifndef NULL
-#define NULL ((void *)0)
-#endif
-
 // Struct opaco que representa um mapa de objetos.
 struct map_t;
 

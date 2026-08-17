@@ -12,13 +12,6 @@
 
 #include "tcb.h"
 
-#define PRONTA 0
-#define EXECUTANDO 1
-#define DORMINDO 2
-#define ESPERANDO 3
-#define TERMINADO 4
-#define ERROR -1
-#define NOERROR 0
 // inicializa o subsistema de tarefas.
 // (chamada pelo núcleo na inicialização).
 void task_init();
